@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Warm beige background #F6EFE6 */
+    --background: 0.949 0.018 72;
+    /* Deep espresso #2B1E18 */
+    --foreground: 0.18 0.03 50;
+    /* Off-white card */
+    --card: 0.99 0.005 80;
+    --card-foreground: 0.18 0.03 50;
+    --popover: 0.99 0.005 80;
+    --popover-foreground: 0.18 0.03 50;
+    /* Gold primary #C9A35A */
+    --primary: 0.7 0.115 72;
+    --primary-foreground: 0.18 0.03 50;
+    /* Sand secondary #EFE2D4 */
+    --secondary: 0.905 0.028 65;
+    --secondary-foreground: 0.18 0.03 50;
+    --muted: 0.905 0.028 65;
+    /* Muted brown-gray */
+    --muted-foreground: 0.44 0.04 50;
+    /* Blush accent #E7B9B4 */
+    --accent: 0.82 0.07 18;
+    --accent-foreground: 0.18 0.03 50;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.025 65;
+    --input: 0.88 0.025 65;
+    --ring: 0.7 0.115 72;
+    --chart-1: 0.7 0.115 72;
+    --chart-2: 0.82 0.07 18;
+    --chart-3: 0.44 0.04 50;
+    --chart-4: 0.6 0.09 60;
+    --chart-5: 0.75 0.1 80;
+    --sidebar: 0.949 0.018 72;
+    --sidebar-foreground: 0.18 0.03 50;
+    --sidebar-primary: 0.7 0.115 72;
+    --sidebar-primary-foreground: 0.18 0.03 50;
+    --sidebar-accent: 0.905 0.028 65;
+    --sidebar-accent-foreground: 0.18 0.03 50;
+    --sidebar-border: 0.88 0.025 65;
+    --sidebar-ring: 0.7 0.115 72;
+
+    /* Restaurant custom tokens */
+    --gold: oklch(0.7 0.115 72);
+    --gold-light: oklch(0.82 0.09 76);
+    --espresso: oklch(0.18 0.03 50);
+    --cream: oklch(0.97 0.012 78);
+    --sand: oklch(0.905 0.028 65);
+    --blush: oklch(0.82 0.07 18);
+    --brown-muted: oklch(0.44 0.04 50);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+  .bg-gold {
+    background-color: var(--gold);
+  }
+  .bg-cream {
+    background-color: var(--cream);
+  }
+  .bg-sand {
+    background-color: var(--sand);
+  }
+  .text-espresso {
+    color: var(--espresso);
+  }
+  .border-gold {
+    border-color: var(--gold);
+  }
+  .section-heading {
+    font-family: "Playfair Display", serif;
+    position: relative;
+    display: inline-block;
+  }
+  .section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60%;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .section-heading-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
